@@ -1,0 +1,153 @@
+
+
+<span class="badge @_roundedClass @_bootstrapTagColor tag @_customColor" >@_tagText
+    @if(!String.IsNullOrEmpty(ToolTip))
+    {
+       <span class="tag-title">@ToolTip</span> 
+    }
+</span>
+
+
+@code
+{
+    /// <summary>
+    /// The type of Tag, this could include Language, stars, forks, watchers, etc.
+    /// </summary>
+    [Parameter]
+    public required TagType Type { get; set; }
+
+    /// <summary>
+    /// Display label in Tag.
+    /// </summary>
+    [Parameter]
+    public string? Label { get; set; }
+
+    /// <summary>
+    /// Display data in Tag.
+    /// </summary>
+    [Parameter]
+    public string? Data { get; set; }
+
+    /// <summary>
+    /// Tooltip string to display above tag when hovering.
+    /// </summary>
+    [Parameter]
+    public string ToolTip { get; set; }
+
+    /// <summary>
+    /// Tag color, defaults to bootstrap secondary
+    /// </summary>
+    [Parameter]
+    public TagColor? Color { get; set; }
+
+    /// <summary>
+    /// If the tag is rounded, defaults to true
+    /// </summary>
+    [Parameter]
+    public bool Rounded { get; set; } = true;
+
+    /// <summary>
+    /// Used to make setting the styling and labels of language tags easier. Type of language to display
+    /// </summary>
+    [Parameter]
+    public CodingLanguage? LanguageType { get; set; }
+
+    private string _bootstrapTagColor = "";
+    private string _roundedClass = "";
+    private string _customColor = "";
+    private string _tagText = "";
+
+    protected override void OnInitialized()
+    {
+        if(Color != null)
+        {
+            Color = Color ?? TagColor.Secondary;
+            _bootstrapTagColor = ConvertEnumToBootstrapClass(Color);
+        }
+        else
+        {
+            //set by language if tag is language typed
+            if(Type == TagType.Language)
+            {
+                switch(LanguageType)
+                {
+                    case CodingLanguage.Cplusplus:
+                        _customColor = "tag-cpp";
+                        _tagText = "C++";
+                        break;
+                    case CodingLanguage.Csharp:
+                        _customColor = "tag-csh";
+                        _tagText = "C#";
+                        break;
+                    case CodingLanguage.HTML:
+                        _customColor = "tag-html";
+                        _tagText = "HTML";
+                        break;
+                    case CodingLanguage.CSS:
+                        _customColor = "tag-css";
+                        _tagText = "CSS";
+                        break;
+                    case CodingLanguage.Python:
+                        _customColor = "tag-py";
+                        _tagText = "Python";
+                        break;
+                    case CodingLanguage.Shell:
+                        _customColor = "tag-sh";
+                        _tagText = "Shell";
+                        break;
+                    case CodingLanguage.Misc:
+                        _customColor = "tag-msc";
+                        _tagText = "Misc";
+                        break;
+                }
+
+                //if passed line count in data, display as tooltip
+                if(Data != null)
+                {
+                    ToolTip = Data + " lines";
+                }
+            }
+        }
+
+        //if we had a label set private tag text variable
+        if(Label != null)
+        {
+            _tagText = Label;
+        }
+
+        if(Rounded)
+        {
+            _roundedClass = "rounded-pill";
+        }
+    }
+    /// <summary>
+    /// Converts TagColor enum to bootstrap badge class text
+    /// </summary>
+    /// <param name="TgColor">TagColor enum to convert</param>
+    /// <returns>Bootstrap badge class string</returns>
+    private string ConvertEnumToBootstrapClass(TagColor? TgColor)
+    {
+        switch(TgColor)
+        {
+            case TagColor.Red:
+                return "text-bg-danger";
+            case TagColor.Green:
+                return "text-bg-success";
+            case TagColor.Primary:
+                return "text-bg-primary";
+            case TagColor.Yellow:
+                return "text-bg-warning";
+            case TagColor.Info:
+                return "text-bg-info";
+            case TagColor.Light:
+                return "text-bg-light";
+            case TagColor.Dark:
+                return "text-bg-dark";
+            case TagColor.Secondary:
+            default:
+                return "text-bg-secondary";
+
+        }
+    }
+
+}

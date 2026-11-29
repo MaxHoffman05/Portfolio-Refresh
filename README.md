@@ -1,25 +1,31 @@
 # PortfolioRefresh
 
-> Blazor WebAssembly portfolio showcasing personal projects built with C# and Bootstrap.
+> A Blazor WebAssembly portfolio showcasing personal projects, built with C# and Bootstrap.
 
 ## Overview
 
-This is a brief paragraph description for the project
+PortfolioRefresh is a redesign of my previous personal portfolio website, rebuilt using Blazor WebAssembly.
+
+The goal of this project is to create a reusable, component-based portfolio that makes it easy to showcase and maintain information about my programming projects. Rather than manually maintaining project information throughout the website, the application consumes structured JSON data that populates reusable Blazor components.
 
 ## Technologies Used
 
-- Frontend: Blazor (C#, HTML, CSS)
-- Storage: JSON
+- **Frontend:** Blazor WebAssembly, C#, HTML, CSS
+- **Styling:** Bootstrap
+- **Icons:** Bootstrap Icons v1.13.2
+- **Data Storage:** JSON
+- **Hosting:** Github Pages
+- **Framework:** .NET 9
 
-## Setup
+## Getting Started
 
 ### Prerequisites
 
-- Prereq 1
-- Prereq 2
-- ...
+- .NET 9 SDK
 
 ### Installation
+
+For running the website locally
 
 1. **Clone the repository**
 
@@ -27,29 +33,39 @@ This is a brief paragraph description for the project
 git clone https://github.com/MaxHoffman/PortfolioRefresh
 ```
 
-2. **Install dependencies**
-   Dependencies go here if needed
-3. **Run the application**
-   Detail how to run the application
+2. **Navigate to the project directory**
 
 ```bash
-Put your run command here
+cd PortfolioRefresh
 ```
 
-## Project Structure
+3. **Run the application**
+   Start the development server using either command:
 
-```
-PortfolioRefresh/
-├── folder 1/ # desc of folder 1
-├── folder 2/ # desc of folder 2
-├── file 1/ # desc of file 1
-├── file 2/ # desc of file 2
+```bash
+dotnet watch
 ```
 
-## About
+Or:
 
-Longer description of the project and what I learned/enjoyed
+```bash
+dotnet run
+```
 
-## Example Output
+## Architecture
 
-Screenshots or examples of how it works here
+Blazor WebAssembly uses a component-based architecture, allowing individual UI elements to be developed and reused throughout the application.
+
+Since the application is hosted on GitHub Pages, it runs entirely client-side without requiring a continuously running application server.
+
+A central part of the project is its JSON-driven data structure. Project information is stored in a predefined JSON format and consumed by the Blazor application. This allows project information to be updated independently of the UI components.
+
+The intended workflow is to regenerate the project data when repository information changes, update the JSON file, and allow the application to display the updated information automatically.
+
+## JSON Structure
+
+Below is an example of the JSON structure:
+
+```
+
+```

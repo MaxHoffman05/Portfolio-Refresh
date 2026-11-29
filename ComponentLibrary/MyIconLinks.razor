@@ -1,0 +1,18 @@
+@using Portfolio.Constants
+
+<div>
+    <a class="pe-2" href="@SiteConstants.Links.GitHub"><i class="bi bi-github @IconSize"></i></a>
+    <a class="pe-2" href="@SiteConstants.Links.LinkedIn"><i class="bi bi-linkedin @IconSize"></i></a>
+    <a href="@SiteConstants.Links.Email"><i class="bi bi-envelope @IconSize"></i></a>
+</div>
+
+
+
+@code
+{
+    /// <summary>
+    /// Size for icon links, defaults to fs-5
+    /// </summary>
+    [Parameter]
+    public string? IconSize { get; set; } = "fs-5";
+}

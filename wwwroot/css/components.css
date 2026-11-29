@@ -1,0 +1,72 @@
+/*Footer*/
+.footer
+{
+   background-color: #171C24;
+   color: #f1f5f9;
+   border-top: 1px solid #394453;
+   padding: 2.5rem 0 1.25rem;
+}
+
+
+
+/*For Tag component*/
+.tag {
+  position: relative;
+  display: inline-block;
+}
+.tag-title {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+
+  background-color: #212529;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 5px;
+
+  font-size: 0.8rem;
+  font-weight: normal;
+  white-space: nowrap;
+
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+
+  z-index: 1000;
+  pointer-events: none;
+}
+.tag:hover .tag-title,
+.tag:focus-within .tag-title {
+  visibility: visible;
+  opacity: 1;
+}
+
+/*Language Type Tag Component Classes*/
+.tag-cpp {
+    background-color: #00599C;
+}
+
+.tag-csh {
+    background-color: #68217A;
+}
+
+.tag-html {
+    background-color: #E34F26;
+}
+
+.tag-css {
+    background-color: #264DE4;
+}
+
+.tag-py {
+    background-color: #3776AB;
+}
+
+.tag-sh {
+    background-color: #3A7D44;
+}
+
+.tag-msc {
+    background-color: #596579;
+}

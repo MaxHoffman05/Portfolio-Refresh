@@ -1,0 +1,14 @@
+@page "/project/{ProjectID:long}"
+@using Portfolio.PageComponents
+
+<PageTitle>Project @ProjectName</PageTitle>
+
+
+
+
+@code
+{
+    [Parameter]
+    public required string ProjectName { get; set; }
+    public required long ProjectID { get; set; }
+}

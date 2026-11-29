@@ -1,12 +1,14 @@
 ﻿@inherits LayoutComponentBase
-<div class="page">
-    <div class="top-row">
+@using Portfolio.ComponentLibrary
+<div class="top-row">
         <NavMenu />
-    </div>
+</div>
+<div class="page-wrapper">
     <main>
         
-        <div class="content">
+        <div class="main-content">
             @Body
         </div>
     </main>
+    <Footer />
 </div>

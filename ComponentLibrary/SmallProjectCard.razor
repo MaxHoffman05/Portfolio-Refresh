@@ -1,0 +1,72 @@
+
+
+<div class="card" style="width: 18rem;">
+  <div class="card-body">
+    <h5 class="card-title">
+      @*Optional icon*@
+      @if(!String.IsNullOrEmpty(IconClass))
+      {
+        <i class="bi @IconClass" aria-hidden="true"></i>
+      }
+      @Title 
+    </h5>
+    <p class="card-text">@ShortDescription</p>
+    <a href="@NavigationRoute" class="btn btn-primary"><i class="bi bi-sign-turn-right"></i></a>
+  </div>
+</div>
+
+
+
+@code
+{
+  #region "Parameters"
+  /// <summary>
+  /// Title of the project
+  /// </summary>
+  [Parameter]
+  public required string Title { get; set; }
+  /// <summary>
+  /// Short description of the project. This will get cutoff with ellipses after a default number of characters, can be extended.
+  /// </summary>
+  [Parameter]
+  public required string ShortDescription { get; set; }
+
+  /// <summary>
+  /// String route that the button routes to
+  /// </summary>
+  [Parameter]
+  public required string NavigationRoute { get; set; }
+  /// <summary>
+  /// Optional Bootstrap icon class for header
+  /// </summary>
+  [Parameter]
+  public string? IconClass { get; set; }
+  /// <summary>
+  /// Optional short description cutoff value if that should be passed in.
+  /// </summary>
+  [Parameter]
+  public long MaxCharacterCutoff { get; set; }
+  #endregion
+
+  #region "Variables"
+  //default cutoff value
+  const long MAX_DESC_CUTOFF = 45;
+  #endregion
+
+  #region "Blazor Methods"
+  protected override void OnInitialized() 
+  {
+    //Cutoff description with ellipses
+    long toCutoff = MAX_DESC_CUTOFF;
+    if(MaxCharacterCutoff > 0)
+    {
+      toCutoff = MaxCharacterCutoff;
+    }
+
+    if(ShortDescription.Length >= toCutoff)
+    {
+        ShortDescription = ShortDescription.Substring(0, 20) + "...";
+    }
+  }
+  #endregion
+}
